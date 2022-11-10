@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-import java.util.ArrayList;
 import javax.imageio.ImageIO;
 
 /**
@@ -36,7 +35,7 @@ public class ProjectData implements Serializable{
     public File lastSavedAs;
     
     public ProjectData(String name){
-        mapScale = new MapScale(-1, -1, 1, 1);
+        mapScale = new MapScale(-10, -10, 10, 10);
         adjacencyList = new AdjacencyList();
         this.name = name;
     }
