@@ -24,7 +24,7 @@ import java.io.Serializable;
 import javax.imageio.ImageIO;
 
 /**
- *
+ *Project data class
  * @author martin
  */
 public class ProjectData implements Serializable{
@@ -38,6 +38,7 @@ public class ProjectData implements Serializable{
         mapScale = new MapScale(-10, -10, 10, 10);
         adjacencyList = new AdjacencyList();
         this.name = name;
+
     }
     
     private void writeObject(ObjectOutputStream out) throws IOException {
