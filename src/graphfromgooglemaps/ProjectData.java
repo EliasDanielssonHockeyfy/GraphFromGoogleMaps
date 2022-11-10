@@ -42,7 +42,6 @@ public class ProjectData implements Serializable{
         mapScale = new MapScale(-5, -5, 5, 5);
         adjacencyList = new AdjacencyList();
         this.name = name;
-        lastSavedAs = null;
     }
     
     private void writeObject(ObjectOutputStream out) throws IOException {
