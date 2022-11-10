@@ -33,11 +33,16 @@ public class ProjectData implements Serializable{
     public AdjacencyList adjacencyList;
     public MapScale mapScale;
     public File lastSavedAs;
-    
+
+    /**
+     * Create a new project with a title
+     * @param name Title of the project
+     */
     public ProjectData(String name){
-        mapScale = new MapScale(-10, -10, 10, 10);
+        mapScale = new MapScale(-5, -5, 5, 5);
         adjacencyList = new AdjacencyList();
         this.name = name;
+        lastSavedAs = null;
     }
     
     private void writeObject(ObjectOutputStream out) throws IOException {
