@@ -33,15 +33,21 @@ public class ExportFileSelector {
     }
 
     public File getFile(){
+        return chooseFile(new FileNameExtensionFilter("Text files (.txt)", "txt"));
+    }
+
+    public File getCsvFile(){
+        return chooseFile(new FileNameExtensionFilter("CSV files (.csv)", "csv"));
+    }
+
+    private File chooseFile(FileNameExtensionFilter filter){
         JFileChooser chooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                "Text files (.txt)", "txt");
         chooser.setFileFilter(filter);
         chooser.setCurrentDirectory(new File("./"));
         int returnVal = chooser.showSaveDialog(parent);
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             return chooser.getSelectedFile();
         }
-        return null;        
-    }    
+        return null;
+    }
 }

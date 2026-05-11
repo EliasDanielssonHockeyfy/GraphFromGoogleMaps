@@ -107,6 +107,7 @@ public class Main extends javax.swing.JFrame {
         adjacencyListMenuBar = new javax.swing.JMenu();
         showAdjacencyListMenu = new javax.swing.JMenuItem();
         exportAdjacencyListMenuItem = new javax.swing.JMenuItem();
+        exportAdjacencyListCsvMenuItem = new javax.swing.JMenuItem();
         mapMenuBar = new javax.swing.JMenu();
         calibrateMapMenu = new javax.swing.JMenuItem();
 
@@ -196,6 +197,14 @@ public class Main extends javax.swing.JFrame {
             }
         });
         adjacencyListMenuBar.add(exportAdjacencyListMenuItem);
+
+        exportAdjacencyListCsvMenuItem.setText("Export as CSV...");
+        exportAdjacencyListCsvMenuItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                exportAdjacencyListCsvMenuItemActionPerformed(evt);
+            }
+        });
+        adjacencyListMenuBar.add(exportAdjacencyListCsvMenuItem);
 
         mainMenuBar.add(adjacencyListMenuBar);
 
@@ -356,6 +365,18 @@ public class Main extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_exportAdjacencyListMenuItemActionPerformed
 
+    private void exportAdjacencyListCsvMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportAdjacencyListCsvMenuItemActionPerformed
+        ExportFileSelector selector = new ExportFileSelector(this);
+        File file = selector.getCsvFile();
+        if (file != null) {
+            try {
+                AdjacencyListCsvExporter.export(file, projects.getProject(activeProject));
+            } catch (FileNotFoundException ex) {
+                Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }//GEN-LAST:event_exportAdjacencyListCsvMenuItemActionPerformed
+
     public ProjectData getActiveProject() {
         int tabCount = projectsTabbedPane.getTabCount();
         if (tabCount <= activeProject) {
@@ -403,6 +424,7 @@ public class Main extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu adjacencyListMenuBar;
     private javax.swing.JMenuItem calibrateMapMenu;
+    private javax.swing.JMenuItem exportAdjacencyListCsvMenuItem;
     private javax.swing.JMenuItem exportAdjacencyListMenuItem;
     private javax.swing.JMenu fileMenuBar;
     private javax.swing.JMenuBar mainMenuBar;
