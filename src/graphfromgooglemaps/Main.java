@@ -37,6 +37,7 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.ToolTipManager;
 
 /**
@@ -247,6 +248,19 @@ public class Main extends javax.swing.JFrame {
     private void projectsTabbedPaneMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_projectsTabbedPaneMouseClicked
         if (evt.getButton() == MouseEvent.BUTTON3) {
             int tabIndex = projectsTabbedPane.indexAtLocation(evt.getX(), evt.getY());
+            if (tabIndex < 0) {
+                return;
+            }
+            String projectName = projectsTabbedPane.getTitleAt(tabIndex);
+            int choice = JOptionPane.showConfirmDialog(
+                    this,
+                    "Close project \"" + projectName + "\"? Any unsaved changes will be lost.",
+                    "Close project",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
+            if (choice != JOptionPane.OK_OPTION) {
+                return;
+            }
             projectsTabbedPane.remove(tabIndex);
             return;
         }
