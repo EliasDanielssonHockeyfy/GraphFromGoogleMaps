@@ -481,10 +481,8 @@ public class Main extends javax.swing.JFrame {
         if (file == null) {
             return;
         }
-        InputStream is = null;
-        try {
-            is = new FileInputStream(file);
-            ObjectInputStream in = new ObjectInputStream(is);
+        try (InputStream is = new FileInputStream(file);
+                ObjectInputStream in = new ObjectInputStream(is)) {
             Object o = in.readObject();
 
             ProjectData newProject = (ProjectData) o;
@@ -496,18 +494,10 @@ public class Main extends javax.swing.JFrame {
             updateActiveProject();
             updateRecentlyUsed(newProject);
 
-        } catch (FileNotFoundException ex) {
-            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException | ClassNotFoundException ex) {
-            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
-        } finally {
-            try {
-                is.close();
-            } catch (IOException ex) {
-                Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            Logger.getLogger(Main.class.getName()).log(Level.SEVERE,
+                    "Failed to open project file: " + file, ex);
         }
-
     }
 
     private void readRecentlyUsedPreferences() {
