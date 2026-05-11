@@ -145,4 +145,9 @@ public class AdjacencyListTableModel extends AbstractTableModel {
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return true;
     }
+
+    public void removeEdge(int rowIndex) {
+        adjacencyList.removeEdge(rowIndex);
+        fireTableRowsDeleted(rowIndex, rowIndex);
+    }
 }

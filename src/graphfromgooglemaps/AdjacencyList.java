@@ -54,6 +54,20 @@ public class AdjacencyList implements Serializable{
             listener.edgeAtIndexChanged(index);
         }
     }
+
+    void fireEdgeRemoved(int index){
+        if(changeListeners == null){
+            return;
+        }
+        for(AdjacencyListChangeListener listener:changeListeners){
+            listener.edgeRemoved(index);
+        }
+    }
+
+    public void removeEdge(int index){
+        edges.remove(index);
+        fireEdgeRemoved(index);
+    }
     
     public Node getNode(String name) {
         for (Node node : nodes) {

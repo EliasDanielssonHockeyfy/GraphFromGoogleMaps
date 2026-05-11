@@ -291,5 +291,11 @@ public class MapPanel extends javax.swing.JPanel implements AdjacencyListChangeL
         imageLabel.annotationPanel.setNodeList(project.adjacencyList.nodes);
     }
 
+    @Override
+    public void edgeRemoved(int index) {
+        imageLabel.annotationPanel.setPointList(project.adjacencyList.edges);
+        imageLabel.annotationPanel.setNodeList(project.adjacencyList.nodes);
+    }
+
     
 }
