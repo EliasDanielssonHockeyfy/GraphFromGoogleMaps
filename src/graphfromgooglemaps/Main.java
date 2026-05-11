@@ -320,7 +320,7 @@ public class Main extends javax.swing.JFrame {
         recentFiles.remove(project.lastSavedAs);
         recentFiles.add(0, project.lastSavedAs);
         if (recentFiles.size() > MAX_RECENT_FILES) {
-            recentFiles.remove(MAX_RECENT_FILES - 1);
+            recentFiles.remove(recentFiles.size() - 1);
         }
         updateRecentlyUsedMenu();
     }
