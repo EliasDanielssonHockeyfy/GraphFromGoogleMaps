@@ -51,7 +51,7 @@ jobs:
              Description: $ISSUE_BODY
              Make the necessary changes and commit your work." \
             --allowedTools "Read,Write,Edit,Bash(git add:*),Bash(git commit:*)" \
-            --max-turns 15 \
+            --max-turns 30 \
             --dangerously-skip-permissions
       - name: Push and create PR
         env:
