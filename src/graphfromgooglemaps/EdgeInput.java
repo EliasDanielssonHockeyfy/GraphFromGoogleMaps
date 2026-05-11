@@ -276,7 +276,7 @@ public class EdgeInput extends javax.swing.JDialog {
         this.scale = scale;
         updateScaledText();
     }
-    public void setStraightLineLenghtHint(double length){
+    public void setStraightLineLengthHint(double length){
         DecimalFormat df = new DecimalFormat("0.00");
         lengthLabel.setText("Length [" + df.format(length) + " straight]");
     }

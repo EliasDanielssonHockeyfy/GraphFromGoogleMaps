@@ -72,7 +72,7 @@ class RoadFlowIndicatorLayer extends JPanel {
     private void computePath(RoadPoint roadPoint) {
         if (completed) {
             points.clear();
-            System.err.println("This shoudn't happen.");
+            System.err.println("This shouldn't happen.");
             return;
         }
         points.add(roadPoint);
