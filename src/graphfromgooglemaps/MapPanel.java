@@ -291,5 +291,11 @@ public class MapPanel extends javax.swing.JPanel implements AdjacencyListChangeL
         imageLabel.annotationPanel.setNodeList(project.adjacencyList.nodes);
     }
 
-    
+    @Override
+    public void graphChanged() {
+        // Map annotations are refreshed inline at the call sites in this class;
+        // this hook is here so other listeners can react to graph mutations.
+    }
+
+
 }
