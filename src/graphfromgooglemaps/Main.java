@@ -247,6 +247,19 @@ public class Main extends javax.swing.JFrame {
     private void projectsTabbedPaneMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_projectsTabbedPaneMouseClicked
         if (evt.getButton() == MouseEvent.BUTTON3) {
             int tabIndex = projectsTabbedPane.indexAtLocation(evt.getX(), evt.getY());
+            if (tabIndex < 0) {
+                return;
+            }
+            String projectName = projectsTabbedPane.getTitleAt(tabIndex);
+            int choice = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "Close project \"" + projectName + "\"? Any unsaved changes will be lost.",
+                    "Close project",
+                    javax.swing.JOptionPane.OK_CANCEL_OPTION,
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            if (choice != javax.swing.JOptionPane.OK_OPTION) {
+                return;
+            }
             projectsTabbedPane.remove(tabIndex);
             return;
         }
