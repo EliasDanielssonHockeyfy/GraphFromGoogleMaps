@@ -37,6 +37,7 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.ToolTipManager;
 
 /**
@@ -104,6 +105,7 @@ public class Main extends javax.swing.JFrame {
         openMapImageMenu = new javax.swing.JMenuItem();
         saveProjectMenu = new javax.swing.JMenuItem();
         saveProjectAsMenu = new javax.swing.JMenuItem();
+        closeCurrentProjectMenu = new javax.swing.JMenuItem();
         adjacencyListMenuBar = new javax.swing.JMenu();
         showAdjacencyListMenu = new javax.swing.JMenuItem();
         exportAdjacencyListMenuItem = new javax.swing.JMenuItem();
@@ -174,6 +176,14 @@ public class Main extends javax.swing.JFrame {
             }
         });
         fileMenuBar.add(saveProjectAsMenu);
+
+        closeCurrentProjectMenu.setText("Close current project");
+        closeCurrentProjectMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                closeCurrentProjectMenuActionPerformed(evt);
+            }
+        });
+        fileMenuBar.add(closeCurrentProjectMenu);
 
         mainMenuBar.add(fileMenuBar);
 
@@ -247,7 +257,7 @@ public class Main extends javax.swing.JFrame {
     private void projectsTabbedPaneMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_projectsTabbedPaneMouseClicked
         if (evt.getButton() == MouseEvent.BUTTON3) {
             int tabIndex = projectsTabbedPane.indexAtLocation(evt.getX(), evt.getY());
-            projectsTabbedPane.remove(tabIndex);
+            closeProject(tabIndex);
             return;
         }
 
@@ -315,6 +325,28 @@ public class Main extends javax.swing.JFrame {
             updateRecentlyUsed(currentProject);
         }
     }//GEN-LAST:event_saveProjectAsMenuActionPerformed
+
+    private void closeCurrentProjectMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeCurrentProjectMenuActionPerformed
+        closeProject(projectsTabbedPane.getSelectedIndex());
+    }//GEN-LAST:event_closeCurrentProjectMenuActionPerformed
+
+    private void closeProject(int tabIndex) {
+        if (tabIndex < 0 || tabIndex >= projectsTabbedPane.getTabCount()) {
+            return;
+        }
+        String projectName = projectsTabbedPane.getTitleAt(tabIndex);
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Close project \"" + projectName + "\"? Any unsaved changes will be lost.",
+                "Close project",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.OK_OPTION) {
+            return;
+        }
+        projectsTabbedPane.remove(tabIndex);
+        updateActiveProject();
+    }
 
     private void updateRecentlyUsed(ProjectData project) {
         recentFiles.remove(project.lastSavedAs);
@@ -403,6 +435,7 @@ public class Main extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu adjacencyListMenuBar;
     private javax.swing.JMenuItem calibrateMapMenu;
+    private javax.swing.JMenuItem closeCurrentProjectMenu;
     private javax.swing.JMenuItem exportAdjacencyListMenuItem;
     private javax.swing.JMenu fileMenuBar;
     private javax.swing.JMenuBar mainMenuBar;
