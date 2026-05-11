@@ -25,7 +25,7 @@ public class AdjacencyListTableModel extends AbstractTableModel {
 
     private final AdjacencyList adjacencyList;
     private final String[] heading = {"Node 1", "X1", "Y1", "Node 2", "X2", "Y2",
-        "Edge", "Enge length", "Bidirectional"
+        "Edge", "Edge length", "Bidirectional"
     };
 
     public AdjacencyListTableModel(AdjacencyList data) {

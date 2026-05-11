@@ -118,7 +118,7 @@ public class MapPanel extends javax.swing.JPanel implements AdjacencyListChangeL
         
         double birdLength = imageLabel.roadFlowIndicatorLayer.getStartPoint().distance(
                 imageLabel.roadFlowIndicatorLayer.getEndPoint());
-        edgeInput.setStraightLineLenghtHint(birdLength);
+        edgeInput.setStraightLineLengthHint(birdLength);
         
         edgeInput.setVisible(true);
         if (edgeInput.isCancelled()) {

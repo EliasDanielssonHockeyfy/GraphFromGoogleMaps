@@ -63,7 +63,7 @@ public class ChangeProjectNameDialog extends javax.swing.JDialog {
         cancelButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("New projectnName");
+        setTitle("New project name");
 
         newNameLabel.setText("New name");
 

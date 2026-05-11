@@ -36,7 +36,7 @@ public class AdjacencyList implements Serializable{
     }
 
     public void addChangeListener(AdjacencyListChangeListener listener){
-        if(changeListeners == null){  // because trtansient
+        if(changeListeners == null){  // because transient
             changeListeners = new ArrayList<>();
         }
         changeListeners.add(listener);
