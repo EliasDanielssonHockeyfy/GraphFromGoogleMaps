@@ -58,9 +58,11 @@ public class AdjacencyListExporter {
 
     private static void writeEdge(PrintWriter out, Edge e, double scale) {
         DecimalFormat df = new DecimalFormat("0.00");
-        out.println(e.node1.id + " " + e.node2.id + " " + df.format(e.length * scale) + " [" + e.getComment() + "]");
+        String comment = e.getComment();
+        String suffix = (comment == null || comment.isEmpty()) ? "" : " [" + comment + "]";
+        out.println(e.node1.id + " " + e.node2.id + " " + df.format(e.length * scale) + suffix);
         if (e.bidirectional) {
-            out.println(e.node2.id + " " + e.node1.id + " " + df.format(e.length * scale) + " [" + e.getComment() + "]");
+            out.println(e.node2.id + " " + e.node1.id + " " + df.format(e.length * scale) + suffix);
         }
     }
 }
