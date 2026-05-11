@@ -15,6 +15,17 @@
  */
 package graphfromgooglemaps;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Arrays;
+import javax.swing.AbstractAction;
+import javax.swing.JComponent;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPopupMenu;
+import javax.swing.KeyStroke;
 import javax.swing.table.TableModel;
 
 /**
@@ -30,6 +41,78 @@ public class AdjacencyListFrame extends javax.swing.JFrame {
     public AdjacencyListFrame(AdjacencyList source) {
         initComponents();
         table.setModel(new AdjacencyListTableModel(source));
+        installDeleteEdgeInteractions();
+    }
+
+    private void installDeleteEdgeInteractions() {
+        AbstractAction deleteAction = new AbstractAction("Delete edge") {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                deleteSelectedEdges();
+            }
+        };
+
+        JPopupMenu popup = new JPopupMenu();
+        JMenuItem deleteItem = new JMenuItem(deleteAction);
+        popup.add(deleteItem);
+
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                maybeSelectRowForPopup(e);
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                maybeSelectRowForPopup(e);
+            }
+
+            private void maybeSelectRowForPopup(MouseEvent e) {
+                if (!e.isPopupTrigger()) {
+                    return;
+                }
+                int row = table.rowAtPoint(e.getPoint());
+                if (row >= 0 && !table.isRowSelected(row)) {
+                    table.setRowSelectionInterval(row, row);
+                }
+                popup.show(table, e.getX(), e.getY());
+            }
+        });
+
+        KeyStroke deleteKey = KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0);
+        table.getInputMap(JComponent.WHEN_FOCUSED).put(deleteKey, "deleteEdge");
+        table.getActionMap().put("deleteEdge", deleteAction);
+
+        table.setToolTipText("Right-click a row or press Delete to remove an edge");
+    }
+
+    private void deleteSelectedEdges() {
+        int[] rows = table.getSelectedRows();
+        if (rows.length == 0) {
+            return;
+        }
+        if (table.isEditing()) {
+            table.getCellEditor().stopCellEditing();
+        }
+        String message = rows.length == 1
+                ? "Delete the selected edge? This cannot be undone."
+                : "Delete " + rows.length + " selected edges? This cannot be undone.";
+        int choice = JOptionPane.showConfirmDialog(this, message,
+                "Confirm delete", JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+        TableModel model = table.getModel();
+        if (!(model instanceof AdjacencyListTableModel)) {
+            return;
+        }
+        AdjacencyListTableModel edgeModel = (AdjacencyListTableModel) model;
+        int[] sorted = rows.clone();
+        Arrays.sort(sorted);
+        for (int i = sorted.length - 1; i >= 0; i--) {
+            edgeModel.removeEdge(sorted[i]);
+        }
     }
 
     /**
