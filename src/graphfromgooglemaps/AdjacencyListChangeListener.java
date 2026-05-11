@@ -21,4 +21,6 @@ package graphfromgooglemaps;
  */
 public interface AdjacencyListChangeListener {
     void edgeAtIndexChanged(int index);
+
+    void graphChanged();
 }

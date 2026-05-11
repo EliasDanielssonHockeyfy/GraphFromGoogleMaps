@@ -96,6 +96,7 @@ public class Main extends javax.swing.JFrame {
     private void initComponents() {
 
         projectsTabbedPane = new javax.swing.JTabbedPane();
+        graphStatsLabel = new javax.swing.JLabel();
         mainMenuBar = new javax.swing.JMenuBar();
         fileMenuBar = new javax.swing.JMenu();
         newProjectMenu = new javax.swing.JMenuItem();
@@ -124,6 +125,8 @@ public class Main extends javax.swing.JFrame {
                 projectsTabbedPaneMouseClicked(evt);
             }
         });
+
+        graphStatsLabel.setText("Nodes: 0  Edges: 0");
 
         fileMenuBar.setText("File");
 
@@ -219,10 +222,18 @@ public class Main extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(projectsTabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 1160, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addComponent(graphStatsLabel)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(projectsTabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 692, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(projectsTabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 692, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(graphStatsLabel)
+                .addGap(4, 4, 4))
         );
 
         pack();
@@ -238,6 +249,7 @@ public class Main extends javax.swing.JFrame {
     private void newProjectMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newProjectMenuActionPerformed
         String projectName = PROJECT_DEFAULT_NAME + (projects.size() + 1);
         ProjectData project = projects.newProject(projectName);
+        project.adjacencyList.addChangeListener(graphStatsListener);
 
         MapPanel component = new MapPanel(project);
         projectsTabbedPane.addTab(projectName, tabIcon, component, projectName);
@@ -405,6 +417,7 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JMenuItem calibrateMapMenu;
     private javax.swing.JMenuItem exportAdjacencyListMenuItem;
     private javax.swing.JMenu fileMenuBar;
+    private javax.swing.JLabel graphStatsLabel;
     private javax.swing.JMenuBar mainMenuBar;
     private javax.swing.JMenu mapMenuBar;
     private javax.swing.JMenuItem newProjectMenu;
@@ -426,6 +439,30 @@ public class Main extends javax.swing.JFrame {
         } catch (IndexOutOfBoundsException e) {
             setTitle(APP_TITLE);
         }
+        updateGraphStats();
+    }
+
+    private final AdjacencyListChangeListener graphStatsListener = new AdjacencyListChangeListener() {
+        @Override
+        public void edgeAtIndexChanged(int index) {
+            updateGraphStats();
+        }
+
+        @Override
+        public void graphChanged() {
+            updateGraphStats();
+        }
+    };
+
+    private void updateGraphStats() {
+        ProjectData active = getActiveProject();
+        int nodes = 0;
+        int edges = 0;
+        if (active != null && active.adjacencyList != null) {
+            nodes = active.adjacencyList.nodes.size();
+            edges = active.adjacencyList.edges.size();
+        }
+        graphStatsLabel.setText("Nodes: " + nodes + "  Edges: " + edges);
     }
 
     private void writeProjectToFile(ProjectData currentProject) throws FileNotFoundException, IOException {
@@ -490,6 +527,7 @@ public class Main extends javax.swing.JFrame {
             ProjectData newProject = (ProjectData) o;
             newProject.lastSavedAs = file;
             projects.addProject(newProject);
+            newProject.adjacencyList.addChangeListener(graphStatsListener);
 
             MapPanel component = new MapPanel(newProject);
             projectsTabbedPane.addTab(newProject.name, tabIcon, component, newProject.name);

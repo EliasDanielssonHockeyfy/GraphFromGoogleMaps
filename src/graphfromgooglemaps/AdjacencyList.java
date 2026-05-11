@@ -54,6 +54,15 @@ public class AdjacencyList implements Serializable{
             listener.edgeAtIndexChanged(index);
         }
     }
+
+    void fireGraphChanged(){
+        if(changeListeners == null){
+            return;
+        }
+        for(AdjacencyListChangeListener listener:changeListeners){
+            listener.graphChanged();
+        }
+    }
     
     public Node getNode(String name) {
         for (Node node : nodes) {
@@ -86,6 +95,7 @@ public class AdjacencyList implements Serializable{
         newNode.name = name;
         newNode.point = point;
         nodes.add(newNode);
+        fireGraphChanged();
         return newNode;
     }
     
@@ -101,6 +111,7 @@ public class AdjacencyList implements Serializable{
     public Edge putEdge(Node start, Node end, double length, List<RoadFlowIndicatorLayer.RoadPoint> points, boolean bidirectional){
         Edge edge = new Edge(start, end, length, points, bidirectional);
         edges.add(edge);
+        fireGraphChanged();
         return edge;
     }
 
